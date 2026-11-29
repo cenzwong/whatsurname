@@ -29,16 +29,17 @@ class NameAnalyzer(dspy.Module):
 
     def __init__(
         self,
-        model=None,
-        base_url=None,
-        api_key=None,
-        *,
         model_name=None,
         api_base=None,
+        api_key=None,
+        *,
+        model=None,
+        base_url=None,
     ):
         """Create an analyzer; explicit settings override environment configuration.
 
-        model_name and api_base are accepted as aliases for older callers.
+        Legacy callers can pass model_name and api_base positionally or by
+        keyword. Use model for a raw OpenAI-compatible model ID.
         """
         super().__init__()
         settings = get_model_config(
